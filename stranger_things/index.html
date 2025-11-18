@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/img/favi.png" />
+    <title>Stranger Things Wall Display</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  </head>
+  <body>
+    <div id="nameModal" class="modal">
+      <div class="modal-content">
+        <h2>Welcome</h2>
+        <p>Please enter your name to continue</p>
+        <input
+          type="text"
+          id="userName"
+          placeholder="Enter your name"
+          maxlength="20"
+        />
+        <button onclick="saveUserName()">Continue</button>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <div class="nav-logo">
+        <h1 class="logo-text">Stranger Things Wall Display</h1>
+        <h1 class="logo-mobile">STD</h1>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn std-btn" onclick="buySTD()">
+          <img src="/img/cart (1).png" alt="STD" class="btn-icon" />
+          <span class="btn-text">BUY STD</span>
+        </button>
+        <button
+          class="nav-btn github-btn"
+          onclick="window.open('https://github.com/mksai87/STD', '_blank')"
+        >
+          <img src="/img/git.png" alt="GitHub" class="btn-icon" />
+          <span class="btn-text">GitHub</span>
+        </button>
+        <button class="nav-btn donate-btn" onclick="shareQR()">
+          <img src="/img/payment-method.png" alt="Donate" class="btn-icon" />
+          <span class="btn-text">Donate</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="content-wrapper">
+        <div class="video-section">
+          <div class="video-container"></div>
+        </div>
+
+        <div class="control-section">
+          <div class="input-section">
+            <h3>Send a Message to the wall</h3>
+            <div class="user-info">
+              <span>From: <strong id="displayUserName">Guest</strong></span>
+            </div>
+            <input
+              id="message"
+              placeholder="Your Message (A–Z and spaces only)"
+              maxlength="26"
+              pattern="[A-Za-z ]+"
+              oninput="this.value = this.value.replace(/[^A-Za-z ]/g, '');"
+            />
+
+            <div class="message-counter">
+              <span id="charCount">0/26</span>
+            </div>
+            <button onclick="sendMessage()">Send Message</button>
+          </div>
+
+          <div class="status-bar">
+            <div class="status-content">
+              <div class="status-left">
+                <h3>Status</h3>
+                <div id="currentMessage" class="current-message">
+                  <span id="currentName" class="current-name">No message</span>
+                </div>
+              </div>
+              <div id="queuePosition" class="queue-position"></div>
+            </div>
+          </div>
+
+          <div class="queue-section">
+            <div class="tabs">
+              <button class="tab-button active" onclick="openTab('current')">
+                Current Queue
+              </button>
+              <button class="tab-button" onclick="openTab('history')">
+                History
+              </button>
+            </div>
+
+            <div id="current-tab" class="tab-content active">
+              <h4>Messages in Queue</h4>
+              <ul id="queue" class="message-list"></ul>
+            </div>
+
+            <div id="history-tab" class="tab-content">
+              <h4>Message History</h4>
+              <ul id="history" class="message-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-text">
+          © CopyPastRides 2025 - This website is built by MK Sai.
+          <a class="hilight" onclick="shareQR()">
+            Buy him a plate of biryani
+          </a>
+          if you like this website
+        </div>
+        <div class="social-links">
+          <a
+            href="https://www.youtube.com/@mksai8933"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/img/yo.png" alt="YouTube" class="social-icon" />
+          </a>
+          <a
+            href="https://www.instagram.com/saikrishna.makkena.3"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/img/in.png" alt="Instagram" class="social-icon" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/mksai8/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/img/li.png" alt="LinkedIn" class="social-icon" />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="thunderContainer"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
